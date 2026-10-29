@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timezone Outlet — Premium Branded Watches</title>
+  <meta name="description" content="Timezone Outlet — authentic branded watches: Michael Kors, Coach, Just Cavalli, Tory Burch, BOSS, Emporio Armani. DM on Instagram to order." />
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- VERSION BADGE -->
+  <a href="index-v2.html" class="version-switch">try v2 — video watch face &rarr;</a>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo">TIMEZONE <span>OUTLET</span></a>
+      <nav class="nav__links">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#brands">Brands</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav__cta" href="https://instagram.com/timezone_outlet" target="_blank" rel="noopener">
+        <span class="nav__cta-full">Order on Instagram</span>
+        <span class="nav__cta-short">Order Now</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <canvas id="hero-canvas"></canvas>
+    <video id="product-video" src="videos/watch-showcase.mp4" muted loop autoplay playsinline webkit-playsinline style="display:none"></video>
+    <video id="product-video-2" src="videos/watch-showcase-2.mp4" muted loop autoplay playsinline webkit-playsinline style="display:none"></video>
+    <div class="hero__top">
+      <p class="hero__wordmark">TIMEZONE <span>OUTLET</span></p>
+      <h1 class="hero__title">Premium<br/>Watches.</h1>
+    </div>
+    <div class="hero__bottom">
+      <div class="hero__actions">
+        <a href="#catalogue" class="btn btn--primary">Browse Catalogue</a>
+        <a href="https://instagram.com/timezone_outlet" target="_blank" rel="noopener" class="btn btn--ghost">Visit Instagram</a>
+      </div>
+    </div>
+    <div class="hero__scroll-hint">Scroll</div>
+  </section>
+
+  <!-- BRANDS STRIP -->
+  <section class="brands" id="brands">
+    <div class="brands__track">
+      <span>MICHAEL KORS</span>
+      <span>COACH</span>
+      <span>JUST CAVALLI</span>
+      <span>TORY BURCH</span>
+      <span>BOSS</span>
+      <span>EMPORIO ARMANI</span>
+      <span>MICHAEL KORS</span>
+      <span>COACH</span>
+      <span>JUST CAVALLI</span>
+      <span>TORY BURCH</span>
+      <span>BOSS</span>
+      <span>EMPORIO ARMANI</span>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section class="catalogue" id="catalogue">
+    <div class="section__head">
+      <h2>The Catalogue</h2>
+      <p>Tap a brand to filter. Prices &amp; model numbers are being added — DM Instagram for the latest stock.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-chip is-active" data-brand="all">All</button>
+      <button class="filter-chip" data-brand="mk">Michael Kors</button>
+      <button class="filter-chip" data-brand="coach">Coach</button>
+      <button class="filter-chip" data-brand="justcavalli">Just Cavalli</button>
+      <button class="filter-chip" data-brand="toryburch">Tory Burch</button>
+      <button class="filter-chip" data-brand="boss">BOSS</button>
+      <button class="filter-chip" data-brand="emporioarmani">Emporio Armani</button>
+    </div>
+
+    <div class="grid" id="product-grid">
+      <!-- product cards injected by js/catalogue.js -->
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+      <h2>Want one of these?</h2>
+      <p>Send us the watch name or model number on Instagram and we'll confirm stock &amp; price.</p>
+      <a href="https://instagram.com/timezone_outlet" target="_blank" rel="noopener" class="btn btn--primary btn--lg">
+        Message @timezone_outlet
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Timezone Outlet. All watches subject to availability.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/hero3d.js"></script>
+  <script src="js/catalogue.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

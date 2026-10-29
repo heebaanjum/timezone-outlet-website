@@ -1,0 +1,14 @@
+[
+  { "id": "mk-001", "brand": "Michael Kors", "brandSlug": "mk", "model": "", "name": "Michael Kors Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "mk-002", "brand": "Michael Kors", "brandSlug": "mk", "model": "", "name": "Michael Kors Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "coach-001", "brand": "Coach", "brandSlug": "coach", "model": "", "name": "Coach Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "coach-002", "brand": "Coach", "brandSlug": "coach", "model": "", "name": "Coach Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "jc-001", "brand": "Just Cavalli", "brandSlug": "justcavalli", "model": "", "name": "Just Cavalli Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "jc-002", "brand": "Just Cavalli", "brandSlug": "justcavalli", "model": "", "name": "Just Cavalli Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "tb-001", "brand": "Tory Burch", "brandSlug": "toryburch", "model": "", "name": "Tory Burch Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "tb-002", "brand": "Tory Burch", "brandSlug": "toryburch", "model": "", "name": "Tory Burch Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "boss-001", "brand": "BOSS", "brandSlug": "boss", "model": "", "name": "BOSS Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "boss-002", "brand": "BOSS", "brandSlug": "boss", "model": "", "name": "BOSS Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "ea-001", "brand": "Emporio Armani", "brandSlug": "emporioarmani", "model": "", "name": "Emporio Armani Watch", "price": null, "image": "images/products/placeholder.svg" },
+  { "id": "ea-002", "brand": "Emporio Armani", "brandSlug": "emporioarmani", "model": "", "name": "Emporio Armani Watch", "price": null, "image": "images/products/placeholder.svg" }
+]
