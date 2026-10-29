@@ -37,9 +37,33 @@
   const particles = new THREE.Points(particleGeo, particleMat);
   scene.add(particles);
 
+  // Base (desktop) layout — on narrow screens these get uniformly scaled
+  // down and pulled toward center by fitScale (see computeFitScale) so both
+  // circles always stay inside the frame instead of spilling off the edges.
+  const DIAL_BASE_X = 2.1, DIAL_BASE_Z = -1.2, DIAL_RADIUS = 2.3;
+  const ACCENT_BASE_X = -3.6, ACCENT_BASE_Y = -1.85, ACCENT_BASE_Z = -1.1, ACCENT_RADIUS = 1.25;
+  let fitScale = 1;
+
+  function computeFitScale() {
+    const aspect = window.innerWidth / window.innerHeight;
+    const vFovHalf = (camera.fov * Math.PI) / 180 / 2;
+    const horizHalfTan = Math.tan(vFovHalf) * aspect;
+    const margin = 0.94; // keep a small breathing gap from the edge
+
+    const distDial = camera.position.z - DIAL_BASE_Z;
+    const halfWDial = distDial * horizHalfTan * margin;
+    const scaleDial = Math.min(1, halfWDial / (Math.abs(DIAL_BASE_X) + DIAL_RADIUS * 1.08));
+
+    const distAccent = camera.position.z - ACCENT_BASE_Z;
+    const halfWAccent = distAccent * horizHalfTan * margin;
+    const scaleAccent = Math.min(1, halfWAccent / (Math.abs(ACCENT_BASE_X) + ACCENT_RADIUS * 1.08));
+
+    fitScale = Math.min(scaleDial, scaleAccent);
+  }
+  computeFitScale();
+
   // ---- Centerpiece: circular "video dial" where the rings used to be ----
   const dialGroup = new THREE.Group();
-  dialGroup.position.set(2.1, 0, -1.2);
   scene.add(dialGroup);
 
   let dialReady = false;
@@ -59,7 +83,7 @@
       texture.offset.set(0, (1 - vw / vh) / 2);
     }
 
-    const radius = 2.3;
+    const radius = DIAL_RADIUS;
 
     // The video, clipped to a circle — a real "dial" instead of a flat clock face.
     const face = new THREE.Mesh(
@@ -128,18 +152,15 @@
       texture.offset.set(0, (1 - vw / vh) / 2);
     }
 
-    const radius = 1.25;
-
     const face = new THREE.Mesh(
-      new THREE.CircleGeometry(radius, 56),
+      new THREE.CircleGeometry(ACCENT_RADIUS, 56),
       new THREE.MeshBasicMaterial({ map: texture, toneMapped: false })
     );
 
-    const bezel = new THREE.Mesh(new THREE.TorusGeometry(radius + 0.02, 0.06, 20, 100), gold);
+    const bezel = new THREE.Mesh(new THREE.TorusGeometry(ACCENT_RADIUS + 0.02, 0.06, 20, 100), gold);
 
     accentPanel = new THREE.Group();
     accentPanel.add(face, bezel);
-    accentPanel.position.set(-3.6, -1.85, -1.1);
     videoGroup.add(accentPanel);
 
     videoEl.play().catch(() => {});
@@ -161,6 +182,7 @@
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    computeFitScale();
   }
   window.addEventListener('resize', onResize);
 
@@ -175,15 +197,22 @@
 
     // Dial stays flat-on to the camera — no spin, so the video itself (and
     // whatever motion is in the footage) is always fully, clearly visible.
-    dialGroup.position.y = -scrollT * 3;
-    dialGroup.position.z = -scrollT * 2;
+    // fitScale shrinks + pulls both circles toward center on narrow screens
+    // so they never spill off the edge of the frame.
+    dialGroup.scale.setScalar(fitScale);
+    dialGroup.position.set(DIAL_BASE_X * fitScale, -scrollT * 3, DIAL_BASE_Z - scrollT * 2);
 
     particles.rotation.y = t * 0.02;
     camera.position.x = 1.5 * scrollT;
 
     if (accentPanel) {
       // Flat-on, like the main dial — no spin, so the clip stays fully visible.
-      accentPanel.position.y = -1.85 + Math.sin(t * 0.6) * 0.1;
+      accentPanel.scale.setScalar(fitScale);
+      accentPanel.position.set(
+        ACCENT_BASE_X * fitScale,
+        ACCENT_BASE_Y + Math.sin(t * 0.6) * 0.1,
+        ACCENT_BASE_Z
+      );
     }
     videoGroup.position.y = -scrollT * 3;
     videoGroup.position.z = -scrollT * 2;
