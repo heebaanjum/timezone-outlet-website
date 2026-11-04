@@ -48,6 +48,7 @@
   scene.add(circleGroup);
   const circles = []; // { group, baseX, baseY, baseZ, radius, bob }
   let fitScale = 1;
+  let slotACircle = null; // set once slotA registers; declared early so registerCircle (called by the very first circle, synchronously if its video is already cached) can safely reference it
 
   function computeFitScale() {
     const aspect = window.innerWidth / window.innerHeight;
@@ -187,7 +188,6 @@
   // drift into the text on wide/tall screens the way a static position did. ----
   const SLOT_A_RADIUS = 1.0;
   const SLOT_A_BASE_Z = -1.3;
-  let slotACircle = null;
 
   function updateSlotAAnchor() {
     if (!slotACircle) return;
@@ -227,10 +227,25 @@
     else slotAVideo.addEventListener('loadedmetadata', () => buildSlotA(slotAVideo), { once: true });
   }
 
-  // ---- Slot B (lower-right) — still empty, reserved for a future video.
-  // Swap a <video> element + build call in the same way once footage is ready. ----
-  const slotB = buildCircleMesh(0.6, null);
-  registerCircle(slotB, { baseX: 0.9, baseY: -2.8, baseZ: -0.8, radius: 0.6, bob: 0.7 });
+  // ---- Slot B (lower-right): plays the fourth clip ----
+  const SLOT_B_RADIUS = 0.6;
+  function buildSlotB(videoEl) {
+    const texture = new THREE.VideoTexture(videoEl);
+    texture.colorSpace = THREE.SRGBColorSpace || texture.colorSpace;
+    texture.minFilter = THREE.LinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    cropTextureToSquare(texture, videoEl.videoWidth || 16, videoEl.videoHeight || 9);
+
+    const group = buildCircleMesh(SLOT_B_RADIUS, texture);
+    registerCircle(group, { baseX: 0.9, baseY: -2.8, baseZ: -0.8, radius: SLOT_B_RADIUS, bob: 0.7 });
+    videoEl.play().catch(() => {});
+  }
+
+  const slotBVideo = document.getElementById('product-video-4');
+  if (slotBVideo) {
+    if (slotBVideo.readyState >= 1) buildSlotB(slotBVideo);
+    else slotBVideo.addEventListener('loadedmetadata', () => buildSlotB(slotBVideo), { once: true });
+  }
 
   let mouseX = 0, mouseY = 0;
   window.addEventListener('mousemove', (e) => {
