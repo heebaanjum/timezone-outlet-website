@@ -39,21 +39,6 @@ img { max-width: 100%; display: block; }
 .btn--ghost:hover { transform: translateY(-2px); background: rgba(212,175,106,0.1); }
 .btn--lg { padding: 18px 40px; font-size: 15px; }
 
-.version-switch {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  z-index: 60;
-  background: rgba(0,0,0,0.6);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: .5px;
-  padding: 9px 16px;
-  border-radius: 999px;
-}
-.version-switch:hover { background: var(--gold); color: #0b0b0c; }
 
 /* NAV */
 .nav {
