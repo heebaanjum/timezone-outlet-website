@@ -158,12 +158,28 @@
     else accentVideo.addEventListener('loadedmetadata', () => buildAccent(accentVideo), { once: true });
   }
 
-  // ---- Two empty slots — upper-left and lower-right — reserved for more
-  // product videos later. Swap a <video> element + build call in for each
-  // once footage is ready, the same way the two above are wired up. ----
-  const slotA = buildCircleMesh(1.0, null);
-  registerCircle(slotA, { baseX: -3.3, baseY: 0.5, baseZ: -1.3, radius: 1.0, bob: 0.5 });
+  // ---- Slot A (upper-left): now plays the third clip ----
+  const SLOT_A_RADIUS = 1.0;
+  function buildSlotA(videoEl) {
+    const texture = new THREE.VideoTexture(videoEl);
+    texture.colorSpace = THREE.SRGBColorSpace || texture.colorSpace;
+    texture.minFilter = THREE.LinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    cropTextureToSquare(texture, videoEl.videoWidth || 16, videoEl.videoHeight || 9);
 
+    const group = buildCircleMesh(SLOT_A_RADIUS, texture);
+    registerCircle(group, { baseX: -3.3, baseY: 0.5, baseZ: -1.3, radius: SLOT_A_RADIUS, bob: 0.5 });
+    videoEl.play().catch(() => {});
+  }
+
+  const slotAVideo = document.getElementById('product-video-3');
+  if (slotAVideo) {
+    if (slotAVideo.readyState >= 1) buildSlotA(slotAVideo);
+    else slotAVideo.addEventListener('loadedmetadata', () => buildSlotA(slotAVideo), { once: true });
+  }
+
+  // ---- Slot B (lower-right) — still empty, reserved for a future video.
+  // Swap a <video> element + build call in the same way once footage is ready. ----
   const slotB = buildCircleMesh(0.6, null);
   registerCircle(slotB, { baseX: 0.9, baseY: -2.8, baseZ: -0.8, radius: 0.6, bob: 0.7 });
 
