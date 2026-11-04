@@ -57,6 +57,7 @@
 
     let scale = 1;
     circles.forEach((c) => {
+      if (c.anchored) return; // position is DOM-derived each resize, not a fixed world offset
       const dist = camera.position.z - c.baseZ;
       const halfW = dist * horizHalfTan * margin;
       const needed = Math.abs(c.baseX) + c.radius * 1.08;
@@ -65,10 +66,32 @@
     fitScale = Math.min(1, scale);
   }
 
-  function registerCircle(group, { baseX, baseY, baseZ, radius, bob = 0 }) {
+  function registerCircle(group, { baseX, baseY, baseZ, radius, bob = 0, anchored = false }) {
     circleGroup.add(group);
-    circles.push({ group, baseX, baseY, baseZ, radius, bob });
+    const entry = { group, baseX, baseY, baseZ, radius, bob, anchored };
+    circles.push(entry);
     computeFitScale();
+    updateSlotAAnchor(); // other circles loading later can shift fitScale; keep slotA in sync
+    return entry;
+  }
+
+  // Converts a CSS pixel coordinate into the world-space point lying on the
+  // z = targetZ plane, using the camera's actual current fov/aspect. This
+  // lets a circle be pinned to a real measured DOM box (e.g. "just below the
+  // headline") so it can never overlap it, at any window size or aspect —
+  // unlike a fixed world offset, which drifts in screen space as the
+  // viewport dimensions change.
+  function screenToWorldAtZ(px, py, targetZ) {
+    // This can run outside the render loop (on resize, or right after a
+    // circle registers), when the renderer hasn't had a frame to refresh
+    // the camera's world/projection matrices itself — update them
+    // explicitly so unproject() always reflects the current camera state.
+    camera.updateMatrixWorld(true);
+    const ndcX = (px / window.innerWidth) * 2 - 1;
+    const ndcY = -(py / window.innerHeight) * 2 + 1;
+    const dir = new THREE.Vector3(ndcX, ndcY, 0.5).unproject(camera).sub(camera.position).normalize();
+    const t = (targetZ - camera.position.z) / dir.z;
+    return camera.position.clone().addScaledVector(dir, t);
   }
 
   // ---- Reusable circle builder: a video (or empty) face + gold bezel ----
@@ -148,7 +171,7 @@
     cropTextureToSquare(texture, videoEl.videoWidth || 16, videoEl.videoHeight || 9);
 
     const group = buildCircleMesh(ACCENT_RADIUS, texture);
-    registerCircle(group, { baseX: -3.6, baseY: -1.85, baseZ: -1.1, radius: ACCENT_RADIUS, bob: 0.6 });
+    registerCircle(group, { baseX: -3.9, baseY: -2.15, baseZ: -1.1, radius: ACCENT_RADIUS, bob: 0.6 });
     videoEl.play().catch(() => {});
   }
 
@@ -158,8 +181,33 @@
     else accentVideo.addEventListener('loadedmetadata', () => buildAccent(accentVideo), { once: true });
   }
 
-  // ---- Slot A (upper-left): now plays the third clip ----
+  // ---- Slot A (upper-left): plays the third clip. Pinned to the measured
+  // bottom-left corner of the headline text (DOM-anchored, see
+  // screenToWorldAtZ) instead of a fixed world offset, so it can never
+  // drift into the text on wide/tall screens the way a static position did. ----
   const SLOT_A_RADIUS = 1.0;
+  const SLOT_A_BASE_Z = -1.3;
+  let slotACircle = null;
+
+  function updateSlotAAnchor() {
+    if (!slotACircle) return;
+    const heroTop = document.querySelector('.hero__top');
+    if (!heroTop) return;
+    const rect = heroTop.getBoundingClientRect();
+
+    const dist = camera.position.z - SLOT_A_BASE_Z;
+    const vFovHalf = (camera.fov * Math.PI) / 180 / 2;
+    const worldPerPixelY = (2 * dist * Math.tan(vFovHalf)) / window.innerHeight;
+    const radiusPx = (SLOT_A_RADIUS * fitScale) / worldPerPixelY;
+    const marginPx = 22;
+
+    const targetPx = rect.left + radiusPx * 0.85;
+    const targetPy = rect.bottom + marginPx + radiusPx;
+    const world = screenToWorldAtZ(targetPx, targetPy, SLOT_A_BASE_Z);
+    slotACircle.baseX = world.x;
+    slotACircle.baseY = world.y;
+  }
+
   function buildSlotA(videoEl) {
     const texture = new THREE.VideoTexture(videoEl);
     texture.colorSpace = THREE.SRGBColorSpace || texture.colorSpace;
@@ -168,7 +216,8 @@
     cropTextureToSquare(texture, videoEl.videoWidth || 16, videoEl.videoHeight || 9);
 
     const group = buildCircleMesh(SLOT_A_RADIUS, texture);
-    registerCircle(group, { baseX: -3.3, baseY: 0.5, baseZ: -1.3, radius: SLOT_A_RADIUS, bob: 0.5 });
+    slotACircle = registerCircle(group, { baseX: -3.3, baseY: 0.5, baseZ: SLOT_A_BASE_Z, radius: SLOT_A_RADIUS, bob: 0.5, anchored: true });
+    updateSlotAAnchor();
     videoEl.play().catch(() => {});
   }
 
@@ -194,6 +243,7 @@
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
     computeFitScale();
+    updateSlotAAnchor();
   }
   window.addEventListener('resize', onResize);
 
@@ -212,7 +262,7 @@
     circles.forEach((c, i) => {
       c.group.scale.setScalar(fitScale);
       c.group.position.set(
-        c.baseX * fitScale,
+        c.anchored ? c.baseX : c.baseX * fitScale,
         c.baseY + Math.sin(t * 0.6 + i * 1.3) * 0.1 * c.bob - scrollT * 3,
         c.baseZ - scrollT * 2
       );
