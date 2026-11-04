@@ -1,6 +1,29 @@
 // GSAP scroll reveals + 3D tilt-on-hover for product cards + nav/footer bits.
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Mobile nav: burger toggles the links dropdown; close on link click or
+// on resize back to desktop width.
+(function () {
+  const burger = document.getElementById('nav-burger');
+  const links = document.getElementById('nav-links');
+  if (!burger || !links) return;
+
+  function closeMenu() {
+    links.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+  function toggleMenu() {
+    const open = links.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', String(open));
+  }
+
+  burger.addEventListener('click', toggleMenu);
+  links.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 640) closeMenu();
+  });
+})();
+
 // Safety net: some browsers pause autoplay video under certain conditions
 // (tab backgrounding, power saving). Resume on first interaction so the
 // hero video panels never get stuck on a blank frame.
