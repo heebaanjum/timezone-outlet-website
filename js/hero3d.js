@@ -274,11 +274,16 @@
     // Every circle stays flat-on to the camera — no spin, so whatever's
     // playing inside it is always fully, clearly visible. fitScale shrinks
     // + pulls the whole cluster toward center on narrow screens.
+    // fitScale already shrinks + pulls circles toward center horizontally
+    // on narrow screens; apply it to Y too (uniform zoom of the whole
+    // cluster toward its center), so a tall narrow phone gets a genuinely
+    // tighter group instead of one that's merely smaller but still spread
+    // across the full height.
     circles.forEach((c, i) => {
       c.group.scale.setScalar(fitScale);
       c.group.position.set(
         c.anchored ? c.baseX : c.baseX * fitScale,
-        c.baseY + Math.sin(t * 0.6 + i * 1.3) * 0.1 * c.bob - scrollT * 3,
+        (c.anchored ? c.baseY : c.baseY * fitScale) + Math.sin(t * 0.6 + i * 1.3) * 0.1 * c.bob - scrollT * 3,
         c.baseZ - scrollT * 2
       );
     });
