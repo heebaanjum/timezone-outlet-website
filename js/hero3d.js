@@ -15,15 +15,15 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.5));
-  const key = new THREE.DirectionalLight(0xd4af6a, 1.4);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const key = new THREE.DirectionalLight(0xffffff, 1.3);
   key.position.set(5, 6, 8);
   scene.add(key);
   const rim = new THREE.PointLight(0xffffff, 0.6);
   rim.position.set(-6, -4, 4);
   scene.add(rim);
 
-  const gold = new THREE.MeshStandardMaterial({ color: 0xd4af6a, metalness: 0.85, roughness: 0.25 });
+  const silver = new THREE.MeshStandardMaterial({ color: 0xe7e7ea, metalness: 0.75, roughness: 0.22 });
   const emptySlotMat = new THREE.MeshStandardMaterial({ color: 0x17171a, metalness: 0.3, roughness: 0.7 });
 
   // Ambient particle field for depth.
@@ -36,7 +36,7 @@
   }
   const particleGeo = new THREE.BufferGeometry();
   particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const particleMat = new THREE.PointsMaterial({ color: 0xd4af6a, size: 0.03, transparent: true, opacity: 0.5 });
+  const particleMat = new THREE.PointsMaterial({ color: 0xe7e7ea, size: 0.03, transparent: true, opacity: 0.5 });
   const particles = new THREE.Points(particleGeo, particleMat);
   scene.add(particles);
 
@@ -95,14 +95,14 @@
     return camera.position.clone().addScaledVector(dir, t);
   }
 
-  // ---- Reusable circle builder: a video (or empty) face + gold bezel ----
+  // ---- Reusable circle builder: a video (or empty) face + silver bezel ----
   function buildCircleMesh(radius, texture) {
     const group = new THREE.Group();
     const material = texture
       ? new THREE.MeshBasicMaterial({ map: texture, toneMapped: false })
       : emptySlotMat;
     const face = new THREE.Mesh(new THREE.CircleGeometry(radius, 56), material);
-    const bezel = new THREE.Mesh(new THREE.TorusGeometry(radius + 0.03, 0.07, 22, 100), gold);
+    const bezel = new THREE.Mesh(new THREE.TorusGeometry(radius + 0.03, 0.07, 22, 100), silver);
     group.add(face, bezel);
     return group;
   }
@@ -131,7 +131,7 @@
     // A slim inner ring for a two-tier watch-case look.
     const innerRing = new THREE.Mesh(
       new THREE.TorusGeometry(DIAL_RADIUS - 0.18, 0.025, 16, 120),
-      new THREE.MeshStandardMaterial({ color: 0xd4af6a, metalness: 0.7, roughness: 0.3, transparent: true, opacity: 0.6 })
+      new THREE.MeshStandardMaterial({ color: 0xe7e7ea, metalness: 0.6, roughness: 0.25, transparent: true, opacity: 0.6 })
     );
     innerRing.position.z = 0.02;
     group.add(innerRing);
@@ -140,14 +140,14 @@
     const markerGeo = new THREE.BoxGeometry(0.05, 0.22, 0.05);
     for (let i = 0; i < 12; i++) {
       const angle = (i / 12) * Math.PI * 2;
-      const marker = new THREE.Mesh(markerGeo, gold);
+      const marker = new THREE.Mesh(markerGeo, silver);
       marker.position.set(Math.cos(angle) * (DIAL_RADIUS + 0.3), Math.sin(angle) * (DIAL_RADIUS + 0.3), 0);
       marker.rotation.z = angle;
       group.add(marker);
     }
 
     // Crown at 3 o'clock, like a real case.
-    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.28, 16), gold);
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.28, 16), silver);
     crown.rotation.z = Math.PI / 2;
     crown.position.set(DIAL_RADIUS + 0.22, 0, 0);
     group.add(crown);

@@ -15,11 +15,12 @@
   --ink-dim: #78705f;
   --line-light: #e6ddcd;
 
-  /* Gold works as an accent in both: the bright tone for dark backgrounds,
-     the deeper tone wherever it needs to read as text/border on light ones. */
-  --gold: #d4af6a;
-  --gold-dim: #b9893f;
-  --gold-ink: #9c7430;
+  /* Silver/platinum accent (was gold) — bright tone for dark backgrounds,
+     deeper tone wherever it needs to read as text/border on light ones.
+     Names kept as --gold* since that's what every rule below reaches for. */
+  --gold: #e7e7ea;
+  --gold-dim: #b9b9c0;
+  --gold-ink: #58585e;
 
   --maxw: 1200px;
 }
@@ -50,7 +51,7 @@ img { max-width: 100%; display: block; }
 .btn--primary { background: var(--gold); color: #0b0b0c; }
 .btn--primary:hover { transform: translateY(-2px); background: var(--gold-dim); }
 .btn--ghost { background: transparent; color: var(--text); }
-.btn--ghost:hover { transform: translateY(-2px); background: rgba(212,175,106,0.1); }
+.btn--ghost:hover { transform: translateY(-2px); background: rgba(231,231,234,0.12); }
 .btn--lg { padding: 18px 40px; font-size: 15px; }
 
 
@@ -266,7 +267,7 @@ img { max-width: 100%; display: block; }
   will-change: transform;
 }
 .card:hover {
-  box-shadow: 0 16px 36px rgba(28,22,10,0.1), 0 0 0 1px rgba(156,116,48,0.35);
+  box-shadow: 0 16px 36px rgba(20,20,22,0.1), 0 0 0 1px rgba(88,88,94,0.3);
 }
 .card__media {
   position: relative;
