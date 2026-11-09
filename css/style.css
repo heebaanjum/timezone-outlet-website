@@ -480,6 +480,13 @@ body.cart-open { overflow: hidden; }
   color: var(--ink);
 }
 .contact p { color: var(--ink-dim); margin-bottom: 32px; font-size: 14px; }
+.contact__actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.contact__actions .btn--ghost { color: var(--ink); border-color: var(--line-light); }
+.contact__actions .btn--ghost:hover { background: rgba(0,0,0,0.04); }
+
+.footer__email { margin-top: 6px; }
+.footer__email a { color: var(--ink-dim); }
+.footer__email a:hover { color: var(--gold-ink); }
 
 .footer {
   text-align: center;
