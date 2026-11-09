@@ -8,7 +8,10 @@
     "name": "Michael Kors MK5896",
     "mrp": 24495,
     "price": 11500,
-    "image": "images/products/mk-mk5896-w.jpg"
+    "image": "images/products/mk-mk5896-w.jpg",
+    "images": [
+      "images/products/mk-mk5896-w.jpg"
+    ]
   },
   {
     "id": "mk-mk5491-w",
@@ -19,7 +22,10 @@
     "name": "Michael Kors MK5491",
     "mrp": 22995,
     "price": 11000,
-    "image": "images/products/mk-mk5491-w.jpg"
+    "image": "images/products/mk-mk5491-w.jpg",
+    "images": [
+      "images/products/mk-mk5491-w.jpg"
+    ]
   },
   {
     "id": "mk-mk6326-w",
@@ -30,7 +36,10 @@
     "name": "Michael Kors MK6326",
     "mrp": 21995,
     "price": 10500,
-    "image": "images/products/mk-mk6326-w.jpg"
+    "image": "images/products/mk-mk6326-w.jpg",
+    "images": [
+      "images/products/mk-mk6326-w.jpg"
+    ]
   },
   {
     "id": "mk-mk4829-w",
@@ -41,7 +50,10 @@
     "name": "Michael Kors MK4829",
     "mrp": 20495,
     "price": 9500,
-    "image": "images/products/mk-mk4829-w.jpg"
+    "image": "images/products/mk-mk4829-w.jpg",
+    "images": [
+      "images/products/mk-mk4829-w.jpg"
+    ]
   },
   {
     "id": "mk-mk4743-w",
@@ -52,7 +64,10 @@
     "name": "Michael Kors MK4743",
     "mrp": 19995,
     "price": 9500,
-    "image": "images/products/mk-mk4743-w.jpg"
+    "image": "images/products/mk-mk4743-w.jpg",
+    "images": [
+      "images/products/mk-mk4743-w.jpg"
+    ]
   },
   {
     "id": "mk-mk4742-w",
@@ -63,7 +78,10 @@
     "name": "Michael Kors MK4742",
     "mrp": 20495,
     "price": 9500,
-    "image": "images/products/mk-mk4742-w.jpg"
+    "image": "images/products/mk-mk4742-w.jpg",
+    "images": [
+      "images/products/mk-mk4742-w.jpg"
+    ]
   },
   {
     "id": "mk-mk7632-w",
@@ -74,7 +92,10 @@
     "name": "Michael Kors MK7632",
     "mrp": 15995,
     "price": 8500,
-    "image": "images/products/mk-mk7632-w.jpg"
+    "image": "images/products/mk-mk7632-w.jpg",
+    "images": [
+      "images/products/mk-mk7632-w.jpg"
+    ]
   },
   {
     "id": "mk-mk7283-w",
@@ -85,7 +106,10 @@
     "name": "Michael Kors MK7283",
     "mrp": 26995,
     "price": 11500,
-    "image": "images/products/mk-mk7283-w.jpg"
+    "image": "images/products/mk-mk7283-w.jpg",
+    "images": [
+      "images/products/mk-mk7283-w.jpg"
+    ]
   },
   {
     "id": "mk-mk7229-w",
@@ -96,7 +120,10 @@
     "name": "Michael Kors MK7229",
     "mrp": 24495,
     "price": 11500,
-    "image": "images/products/mk-mk7229-w.jpg"
+    "image": "images/products/mk-mk7229-w.jpg",
+    "images": [
+      "images/products/mk-mk7229-w.jpg"
+    ]
   },
   {
     "id": "mk-mk4987-w",
@@ -107,7 +134,10 @@
     "name": "Michael Kors MK4987",
     "mrp": 18495,
     "price": 9000,
-    "image": "images/products/mk-mk4987-w.jpg"
+    "image": "images/products/mk-mk4987-w.jpg",
+    "images": [
+      "images/products/mk-mk4987-w.jpg"
+    ]
   },
   {
     "id": "mk-mk4986-w",
@@ -118,7 +148,10 @@
     "name": "Michael Kors MK4986",
     "mrp": 18495,
     "price": 9000,
-    "image": "images/products/mk-mk4986-w.jpg"
+    "image": "images/products/mk-mk4986-w.jpg",
+    "images": [
+      "images/products/mk-mk4986-w.jpg"
+    ]
   },
   {
     "id": "mk-mk4980-w",
@@ -129,7 +162,10 @@
     "name": "Michael Kors MK4980",
     "mrp": 22995,
     "price": 11000,
-    "image": "images/products/mk-mk4980-w.jpg"
+    "image": "images/products/mk-mk4980-w.jpg",
+    "images": [
+      "images/products/mk-mk4980-w.jpg"
+    ]
   },
   {
     "id": "mk-mk7590-w",
@@ -140,7 +176,10 @@
     "name": "Michael Kors MK7590",
     "mrp": 20495,
     "price": 9500,
-    "image": "images/products/mk-mk7590-w.jpg"
+    "image": "images/products/mk-mk7590-w.jpg",
+    "images": [
+      "images/products/mk-mk7590-w.jpg"
+    ]
   },
   {
     "id": "mk-mk4925-w",
@@ -151,7 +190,10 @@
     "name": "Michael Kors MK4925",
     "mrp": 20495,
     "price": 9500,
-    "image": "images/products/mk-mk4925-w.jpg"
+    "image": "images/products/mk-mk4925-w.jpg",
+    "images": [
+      "images/products/mk-mk4925-w.jpg"
+    ]
   },
   {
     "id": "mk-mk4926-w",
@@ -162,7 +204,10 @@
     "name": "Michael Kors MK4926",
     "mrp": 20495,
     "price": 9500,
-    "image": "images/products/mk-mk4926-w.jpg"
+    "image": "images/products/mk-mk4926-w.jpg",
+    "images": [
+      "images/products/mk-mk4926-w.jpg"
+    ]
   },
   {
     "id": "mk-mk4924-w",
@@ -173,7 +218,10 @@
     "name": "Michael Kors MK4924",
     "mrp": 20495,
     "price": 9500,
-    "image": "images/products/mk-mk4924-w.jpg"
+    "image": "images/products/mk-mk4924-w.jpg",
+    "images": [
+      "images/products/mk-mk4924-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11656-w",
@@ -184,7 +232,10 @@
     "name": "Emporio Armani AR11656",
     "mrp": 19995,
     "price": 9500,
-    "image": "images/products/emporioarmani-ar11656-w.jpg"
+    "image": "images/products/emporioarmani-ar11656-w.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11656-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11667-w",
@@ -195,7 +246,10 @@
     "name": "Emporio Armani AR11667",
     "mrp": 22995,
     "price": 12000,
-    "image": "images/products/emporioarmani-ar11667-w.jpg"
+    "image": "images/products/emporioarmani-ar11667-w.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11667-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11743-w",
@@ -206,7 +260,10 @@
     "name": "Emporio Armani AR11743",
     "mrp": 21495,
     "price": 10500,
-    "image": "images/products/emporioarmani-ar11743-w.jpg"
+    "image": "images/products/emporioarmani-ar11743-w.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11743-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar1909-w",
@@ -217,7 +274,10 @@
     "name": "Emporio Armani AR1909",
     "mrp": 30995,
     "price": 12500,
-    "image": "images/products/emporioarmani-ar1909-w.jpg"
+    "image": "images/products/emporioarmani-ar1909-w.jpg",
+    "images": [
+      "images/products/emporioarmani-ar1909-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11609-w",
@@ -228,7 +288,10 @@
     "name": "Emporio Armani AR11609",
     "mrp": 26995,
     "price": 12500,
-    "image": "images/products/emporioarmani-ar11609-w.jpg"
+    "image": "images/products/emporioarmani-ar11609-w.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11609-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11626-w",
@@ -239,7 +302,10 @@
     "name": "Emporio Armani AR11626",
     "mrp": 26995,
     "price": 10500,
-    "image": "images/products/emporioarmani-ar11626-w.jpg"
+    "image": "images/products/emporioarmani-ar11626-w.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11626-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11593-w",
@@ -250,7 +316,10 @@
     "name": "Emporio Armani AR11593",
     "mrp": 21995,
     "price": 9500,
-    "image": "images/products/emporioarmani-ar11593-w.jpg"
+    "image": "images/products/emporioarmani-ar11593-w.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11593-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11707-w",
@@ -261,7 +330,10 @@
     "name": "Emporio Armani AR11707",
     "mrp": 18495,
     "price": 9500,
-    "image": "images/products/emporioarmani-ar11707-w.jpg"
+    "image": "images/products/emporioarmani-ar11707-w.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11707-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11706-w",
@@ -272,7 +344,10 @@
     "name": "Emporio Armani AR11706",
     "mrp": 18495,
     "price": 9500,
-    "image": "images/products/emporioarmani-ar11706-w.jpg"
+    "image": "images/products/emporioarmani-ar11706-w.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11706-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11720-w",
@@ -283,7 +358,10 @@
     "name": "Emporio Armani AR11720",
     "mrp": 15995,
     "price": 8000,
-    "image": "images/products/emporioarmani-ar11720-w.jpg"
+    "image": "images/products/emporioarmani-ar11720-w.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11720-w.jpg"
+    ]
   },
   {
     "id": "coach-14504285-w",
@@ -294,7 +372,10 @@
     "name": "Coach 14504285",
     "mrp": 15480,
     "price": 8500,
-    "image": "images/products/coach-14504285-w.jpg"
+    "image": "images/products/coach-14504285-w.jpg",
+    "images": [
+      "images/products/coach-14504285-w.jpg"
+    ]
   },
   {
     "id": "coach-14503465-w",
@@ -305,7 +386,10 @@
     "name": "Coach 14503465",
     "mrp": 25400,
     "price": 10500,
-    "image": "images/products/coach-14503465-w.jpg"
+    "image": "images/products/coach-14503465-w.jpg",
+    "images": [
+      "images/products/coach-14503465-w.jpg"
+    ]
   },
   {
     "id": "coach-14503806-w",
@@ -316,7 +400,10 @@
     "name": "Coach 14503806",
     "mrp": 24250,
     "price": 10500,
-    "image": "images/products/coach-14503806-w.jpg"
+    "image": "images/products/coach-14503806-w.jpg",
+    "images": [
+      "images/products/coach-14503806-w.jpg"
+    ]
   },
   {
     "id": "coach-14503805-w",
@@ -327,7 +414,10 @@
     "name": "Coach 14503805",
     "mrp": 22995,
     "price": 10500,
-    "image": "images/products/coach-14503805-w.jpg"
+    "image": "images/products/coach-14503805-w.jpg",
+    "images": [
+      "images/products/coach-14503805-w.jpg"
+    ]
   },
   {
     "id": "coach-14503662-w",
@@ -338,7 +428,10 @@
     "name": "Coach 14503662",
     "mrp": 28995,
     "price": 10500,
-    "image": "images/products/coach-14503662-w.jpg"
+    "image": "images/products/coach-14503662-w.jpg",
+    "images": [
+      "images/products/coach-14503662-w.jpg"
+    ]
   },
   {
     "id": "coach-14504205-w",
@@ -349,7 +442,10 @@
     "name": "Coach 14504205",
     "mrp": 11250,
     "price": 8500,
-    "image": "images/products/coach-14504205-w.jpg"
+    "image": "images/products/coach-14504205-w.jpg",
+    "images": [
+      "images/products/coach-14504205-w.jpg"
+    ]
   },
   {
     "id": "coach-14503824-w",
@@ -360,7 +456,10 @@
     "name": "Coach 14503824",
     "mrp": 12295,
     "price": 8500,
-    "image": "images/products/coach-14503824-w.jpg"
+    "image": "images/products/coach-14503824-w.jpg",
+    "images": [
+      "images/products/coach-14503824-w.jpg"
+    ]
   },
   {
     "id": "coach-14503825-w",
@@ -371,7 +470,10 @@
     "name": "Coach 14503825",
     "mrp": 12295,
     "price": 8500,
-    "image": "images/products/coach-14503825-w.jpg"
+    "image": "images/products/coach-14503825-w.jpg",
+    "images": [
+      "images/products/coach-14503825-w.jpg"
+    ]
   },
   {
     "id": "justcavalli-jcil307m0035-w",
@@ -382,7 +484,10 @@
     "name": "Just Cavalli JCIL307M0035",
     "mrp": 32500,
     "price": 10500,
-    "image": "images/products/justcavalli-jcil307m0035-w.jpg"
+    "image": "images/products/justcavalli-jcil307m0035-w.jpg",
+    "images": [
+      "images/products/justcavalli-jcil307m0035-w.jpg"
+    ]
   },
   {
     "id": "justcavalli-jcil248m0055-w",
@@ -393,7 +498,10 @@
     "name": "Just Cavalli JCIL248M0055",
     "mrp": 21418,
     "price": 10000,
-    "image": "images/products/justcavalli-jcil248m0055-w.jpg"
+    "image": "images/products/justcavalli-jcil248m0055-w.jpg",
+    "images": [
+      "images/products/justcavalli-jcil248m0055-w.jpg"
+    ]
   },
   {
     "id": "justcavalli-jcil248m0075-w",
@@ -404,7 +512,10 @@
     "name": "Just Cavalli JCIL248M0075",
     "mrp": 20158,
     "price": 10000,
-    "image": "images/products/justcavalli-jcil248m0075-w.jpg"
+    "image": "images/products/justcavalli-jcil248m0075-w.jpg",
+    "images": [
+      "images/products/justcavalli-jcil248m0075-w.jpg"
+    ]
   },
   {
     "id": "justcavalli-jcil304m0015-w",
@@ -415,7 +526,10 @@
     "name": "Just Cavalli JCIL304M0015",
     "mrp": 24500,
     "price": 10000,
-    "image": "images/products/justcavalli-jcil304m0015-w.jpg"
+    "image": "images/products/justcavalli-jcil304m0015-w.jpg",
+    "images": [
+      "images/products/justcavalli-jcil304m0015-w.jpg"
+    ]
   },
   {
     "id": "justcavalli-jcil355m0035-w",
@@ -426,7 +540,10 @@
     "name": "Just Cavalli JCIL355M0035",
     "mrp": 27500,
     "price": 9500,
-    "image": "images/products/justcavalli-jcil355m0035-w.jpg"
+    "image": "images/products/justcavalli-jcil355m0035-w.jpg",
+    "images": [
+      "images/products/justcavalli-jcil355m0035-w.jpg"
+    ]
   },
   {
     "id": "justcavalli-jcil269m0045-w",
@@ -437,7 +554,10 @@
     "name": "Just Cavalli JCIL269M0045",
     "mrp": 26750,
     "price": 9500,
-    "image": "images/products/justcavalli-jcil269m0045-w.jpg"
+    "image": "images/products/justcavalli-jcil269m0045-w.jpg",
+    "images": [
+      "images/products/justcavalli-jcil269m0045-w.jpg"
+    ]
   },
   {
     "id": "justcavalli-jcil323m0045-w",
@@ -448,7 +568,10 @@
     "name": "Just Cavalli JCIL323M0045",
     "mrp": 28200,
     "price": 10000,
-    "image": "images/products/justcavalli-jcil323m0045-w.jpg"
+    "image": "images/products/justcavalli-jcil323m0045-w.jpg",
+    "images": [
+      "images/products/justcavalli-jcil323m0045-w.jpg"
+    ]
   },
   {
     "id": "justcavalli-jcil304m0045-w",
@@ -459,7 +582,10 @@
     "name": "Just Cavalli JCIL304M0045",
     "mrp": 32500,
     "price": 10500,
-    "image": "images/products/justcavalli-jcil304m0045-w.jpg"
+    "image": "images/products/justcavalli-jcil304m0045-w.jpg",
+    "images": [
+      "images/products/justcavalli-jcil304m0045-w.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11591-m",
@@ -470,7 +596,10 @@
     "name": "Emporio Armani AR11591",
     "mrp": 26995,
     "price": 12000,
-    "image": "images/products/emporioarmani-ar11591-m.jpg"
+    "image": "images/products/emporioarmani-ar11591-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11591-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11606-m",
@@ -481,7 +610,10 @@
     "name": "Emporio Armani AR11606",
     "mrp": 27995,
     "price": 12500,
-    "image": "images/products/emporioarmani-ar11606-m.jpg"
+    "image": "images/products/emporioarmani-ar11606-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11606-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11678-m",
@@ -492,7 +624,10 @@
     "name": "Emporio Armani AR11678",
     "mrp": 27995,
     "price": 12500,
-    "image": "images/products/emporioarmani-ar11678-m.jpg"
+    "image": "images/products/emporioarmani-ar11678-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11678-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar70002-m",
@@ -503,7 +638,10 @@
     "name": "Emporio Armani AR70002",
     "mrp": 37995,
     "price": 13500,
-    "image": "images/products/emporioarmani-ar70002-m.jpg"
+    "image": "images/products/emporioarmani-ar70002-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar70002-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar60084-m",
@@ -514,7 +652,10 @@
     "name": "Emporio Armani AR60084",
     "mrp": 42995,
     "price": 14000,
-    "image": "images/products/emporioarmani-ar60084-m.jpg"
+    "image": "images/products/emporioarmani-ar60084-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar60084-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar60029-m",
@@ -525,7 +666,10 @@
     "name": "Emporio Armani AR60029",
     "mrp": 41995,
     "price": 14000,
-    "image": "images/products/emporioarmani-ar60029-m.jpg"
+    "image": "images/products/emporioarmani-ar60029-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar60029-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar70010-m",
@@ -536,7 +680,10 @@
     "name": "Emporio Armani AR70010",
     "mrp": 39995,
     "price": 13500,
-    "image": "images/products/emporioarmani-ar70010-m.jpg"
+    "image": "images/products/emporioarmani-ar70010-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar70010-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar60089-m",
@@ -547,7 +694,10 @@
     "name": "Emporio Armani AR60089",
     "mrp": 38495,
     "price": 14000,
-    "image": "images/products/emporioarmani-ar60089-m.jpg"
+    "image": "images/products/emporioarmani-ar60089-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar60089-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11680-m",
@@ -558,7 +708,10 @@
     "name": "Emporio Armani AR11680",
     "mrp": 30795,
     "price": 13500,
-    "image": "images/products/emporioarmani-ar11680-m.jpg"
+    "image": "images/products/emporioarmani-ar11680-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11680-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11676-m",
@@ -569,7 +722,10 @@
     "name": "Emporio Armani AR11676",
     "mrp": 27995,
     "price": 12500,
-    "image": "images/products/emporioarmani-ar11676-m.jpg"
+    "image": "images/products/emporioarmani-ar11676-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11676-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar60093-m",
@@ -580,7 +736,10 @@
     "name": "Emporio Armani AR60093",
     "mrp": 30795,
     "price": 14000,
-    "image": "images/products/emporioarmani-ar60093-m.jpg"
+    "image": "images/products/emporioarmani-ar60093-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar60093-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar60095-m",
@@ -591,7 +750,10 @@
     "name": "Emporio Armani AR60095",
     "mrp": 30795,
     "price": 14000,
-    "image": "images/products/emporioarmani-ar60095-m.jpg"
+    "image": "images/products/emporioarmani-ar60095-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar60095-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar60091-m",
@@ -602,7 +764,10 @@
     "name": "Emporio Armani AR60091",
     "mrp": 30795,
     "price": 14000,
-    "image": "images/products/emporioarmani-ar60091-m.jpg"
+    "image": "images/products/emporioarmani-ar60091-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar60091-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar60092-m",
@@ -613,7 +778,10 @@
     "name": "Emporio Armani AR60092",
     "mrp": 30795,
     "price": 14000,
-    "image": "images/products/emporioarmani-ar60092-m.jpg"
+    "image": "images/products/emporioarmani-ar60092-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar60092-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar60007-m",
@@ -624,7 +792,10 @@
     "name": "Emporio Armani AR60007",
     "mrp": 33495,
     "price": 13500,
-    "image": "images/products/emporioarmani-ar60007-m.jpg"
+    "image": "images/products/emporioarmani-ar60007-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar60007-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11638-m",
@@ -635,7 +806,10 @@
     "name": "Emporio Armani AR11638",
     "mrp": 18495,
     "price": 9500,
-    "image": "images/products/emporioarmani-ar11638-m.jpg"
+    "image": "images/products/emporioarmani-ar11638-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11638-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11685-m",
@@ -646,7 +820,10 @@
     "name": "Emporio Armani AR11685",
     "mrp": 18495,
     "price": 9500,
-    "image": "images/products/emporioarmani-ar11685-m.jpg"
+    "image": "images/products/emporioarmani-ar11685-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11685-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11620-m",
@@ -657,7 +834,10 @@
     "name": "Emporio Armani AR11620",
     "mrp": 19995,
     "price": 10000,
-    "image": "images/products/emporioarmani-ar11620-m.jpg"
+    "image": "images/products/emporioarmani-ar11620-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11620-m.jpg"
+    ]
   },
   {
     "id": "emporioarmani-ar11688-m",
@@ -668,7 +848,10 @@
     "name": "Emporio Armani AR11688",
     "mrp": 19995,
     "price": 12000,
-    "image": "images/products/emporioarmani-ar11688-m.jpg"
+    "image": "images/products/emporioarmani-ar11688-m.jpg",
+    "images": [
+      "images/products/emporioarmani-ar11688-m.jpg"
+    ]
   },
   {
     "id": "boss-1513905-m",
@@ -679,7 +862,10 @@
     "name": "BOSS 1513905",
     "mrp": 29825,
     "price": 12500,
-    "image": "images/products/boss-1513905-m.jpg"
+    "image": "images/products/boss-1513905-m.jpg",
+    "images": [
+      "images/products/boss-1513905-m.jpg"
+    ]
   },
   {
     "id": "boss-1514004-m",
@@ -690,7 +876,10 @@
     "name": "BOSS 1514004",
     "mrp": 23995,
     "price": 12500,
-    "image": "images/products/boss-1514004-m.jpg"
+    "image": "images/products/boss-1514004-m.jpg",
+    "images": [
+      "images/products/boss-1514004-m.jpg"
+    ]
   },
   {
     "id": "boss-1514016-m",
@@ -701,7 +890,10 @@
     "name": "BOSS 1514016",
     "mrp": 35825,
     "price": 13500,
-    "image": "images/products/boss-1514016-m.jpg"
+    "image": "images/products/boss-1514016-m.jpg",
+    "images": [
+      "images/products/boss-1514016-m.jpg"
+    ]
   },
   {
     "id": "armaniexchange-ax4182-m",
@@ -712,7 +904,10 @@
     "name": "Armani Exchange AX4182",
     "mrp": 15995,
     "price": 8500,
-    "image": "images/products/armaniexchange-ax4182-m.jpg"
+    "image": "images/products/armaniexchange-ax4182-m.jpg",
+    "images": [
+      "images/products/armaniexchange-ax4182-m.jpg"
+    ]
   },
   {
     "id": "armaniexchange-ax4190-m",
@@ -723,7 +918,10 @@
     "name": "Armani Exchange AX4190",
     "mrp": 14495,
     "price": 8500,
-    "image": "images/products/armaniexchange-ax4190-m.jpg"
+    "image": "images/products/armaniexchange-ax4190-m.jpg",
+    "images": [
+      "images/products/armaniexchange-ax4190-m.jpg"
+    ]
   },
   {
     "id": "mk-mk9202-m",
@@ -734,7 +932,10 @@
     "name": "Michael Kors MK9202",
     "mrp": 24495,
     "price": 11500,
-    "image": "images/products/mk-mk9202-m.jpg"
+    "image": "images/products/mk-mk9202-m.jpg",
+    "images": [
+      "images/products/mk-mk9202-m.jpg"
+    ]
   },
   {
     "id": "mk-mk9207-m",
@@ -745,7 +946,10 @@
     "name": "Michael Kors MK9207",
     "mrp": 22995,
     "price": 11500,
-    "image": "images/products/mk-mk9207-m.jpg"
+    "image": "images/products/mk-mk9207-m.jpg",
+    "images": [
+      "images/products/mk-mk9207-m.jpg"
+    ]
   },
   {
     "id": "coach-14602711-m",
@@ -756,6 +960,9 @@
     "name": "Coach 14602711",
     "mrp": 30960,
     "price": 14500,
-    "image": "images/products/coach-14602711-m.jpg"
+    "image": "images/products/coach-14602711-m.jpg",
+    "images": [
+      "images/products/coach-14602711-m.jpg"
+    ]
   }
 ]

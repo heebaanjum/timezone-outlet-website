@@ -9,6 +9,12 @@
   let activeBrand = 'all';
   let activeGender = 'all';
 
+  // Read ?gender=him|her from the URL so nav links on OTHER pages (e.g.
+  // product detail pages) can deep-link straight into a filtered catalogue.
+  const params = new URLSearchParams(window.location.search);
+  const urlGender = params.get('gender');
+  if (urlGender === 'him' || urlGender === 'her') activeGender = urlGender;
+
   function formatPrice(item) {
     const price = `₹${Number(item.price).toLocaleString('en-IN')}`;
     if (item.mrp && item.mrp > item.price) {
@@ -19,20 +25,23 @@
   }
 
   function cardHTML(item) {
+    const href = `watch/${item.id}.html`;
     return `
       <article class="card reveal" data-brand="${item.brandSlug}" data-gender="${item.gender || ''}">
-        <div class="card__media">
-          <span class="card__badge">${item.brand}</span>
-          <img src="${item.image}" alt="${item.name}" loading="lazy" />
-        </div>
-        <div class="card__body">
-          <div class="card__brand">${item.brand}</div>
-          <h3 class="card__name">${item.name}</h3>
-          <div class="card__model">${item.model ? 'Model: ' + item.model : 'Model number coming soon'}</div>
-          <div class="card__row">
-            ${formatPrice(item)}
-            <a class="card__cta" href="https://instagram.com/timezone_outlet" target="_blank" rel="noopener">Ask</a>
+        <a class="card__link" href="${href}">
+          <div class="card__media">
+            <span class="card__badge">${item.brand}</span>
+            <img src="${item.image}" alt="${item.name}" loading="lazy" />
           </div>
+          <div class="card__body">
+            <div class="card__brand">${item.brand}</div>
+            <h3 class="card__name">${item.name}</h3>
+            <div class="card__model">${item.model ? 'Model: ' + item.model : 'Model number coming soon'}</div>
+          </div>
+        </a>
+        <div class="card__row">
+          ${formatPrice(item)}
+          <button class="card__cta" data-add-to-cart="${item.id}">Add to Cart</button>
         </div>
       </article>
     `;
@@ -52,6 +61,13 @@
     window.dispatchEvent(new CustomEvent('catalogue:rendered'));
   }
 
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-add-to-cart]');
+    if (!btn || !window.TZCart) return;
+    const item = products.find((p) => p.id === btn.dataset.addToCart);
+    if (item) window.TZCart.add(item, 1);
+  });
+
   filters?.addEventListener('click', (e) => {
     const btn = e.target.closest('.filter-chip');
     if (!btn) return;
@@ -70,18 +86,11 @@
     render();
   });
 
-  // Nav "Him"/"Her" links set the gender filter too, not just scroll.
-  document.querySelectorAll('[data-gender]').forEach((el) => {
-    if (el.closest('#gender-filters')) return; // the chips themselves, handled above
-    el.addEventListener('click', () => {
-      const gender = el.dataset.gender;
-      activeGender = gender;
-      genderFilters?.querySelectorAll('.filter-chip').forEach((c) => {
-        c.classList.toggle('is-active', c.dataset.gender === gender);
-      });
-      render();
+  if (urlGender) {
+    genderFilters?.querySelectorAll('.filter-chip').forEach((c) => {
+      c.classList.toggle('is-active', c.dataset.gender === urlGender);
     });
-  });
+  }
 
   fetch('data/products.json')
     .then((r) => r.json())

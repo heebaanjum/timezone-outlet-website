@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Timezone Outlet</title>
+  <meta name="description" content="Review your cart and place your order with Timezone Outlet." />
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">TIMEZONE <span>OUTLET</span></a>
+      <nav class="nav__links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html?gender=him#catalogue">Him</a>
+        <a href="index.html?gender=her#catalogue">Her</a>
+        <a href="index.html#catalogue">Offers</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="nav__cta" href="https://instagram.com/timezone_outlet" target="_blank" rel="noopener">
+        <span class="nav__cta-full">Order on Instagram</span>
+        <span class="nav__cta-short">Order Now</span>
+      </a>
+      <button class="nav__cart" id="nav-cart-btn" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2l2.4 12.2a2 2 0 0 0 2 1.8h7.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="21" r="1.2"/><circle cx="18" cy="21" r="1.2"/></svg>
+        <span class="nav__cart-count" id="nav-cart-count">0</span>
+      </button>
+      <button class="nav__burger" id="nav-burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+    <div class="section__head" style="text-align:left; margin-bottom: 10px;">
+      <h2 style="margin-bottom:4px;">Checkout</h2>
+      <p style="margin:0;">Review your order and send it to us — we'll confirm stock and arrange payment &amp; delivery.</p>
+    </div>
+
+    <div id="checkout-content">
+      <!-- filled by js/checkout.js -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Timezone Outlet. All watches subject to availability.</p>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
