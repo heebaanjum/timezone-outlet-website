@@ -1,0 +1,7 @@
+{
+  "name": "timezone-outlet-website",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
