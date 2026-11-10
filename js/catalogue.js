@@ -26,11 +26,13 @@
 
   function cardHTML(item) {
     const href = `watch/${item.id}.html`;
+    const soldOut = !!item.soldOut;
     return `
-      <article class="card reveal" data-brand="${item.brandSlug}" data-gender="${item.gender || ''}">
+      <article class="card reveal${soldOut ? ' is-soldout' : ''}" data-brand="${item.brandSlug}" data-gender="${item.gender || ''}">
         <a class="card__link" href="${href}">
           <div class="card__media">
             <span class="card__badge">${item.brand}</span>
+            ${soldOut ? '<span class="card__soldout">Sold Out</span>' : ''}
             <img src="${item.image}" alt="${item.name}" loading="lazy" />
           </div>
           <div class="card__body">
@@ -41,7 +43,7 @@
         </a>
         <div class="card__row">
           ${formatPrice(item)}
-          <button class="card__cta" data-add-to-cart="${item.id}">Add to Cart</button>
+          <button class="card__cta" data-add-to-cart="${item.id}"${soldOut ? ' disabled' : ''}>${soldOut ? 'Sold Out' : 'Add to Cart'}</button>
         </div>
       </article>
     `;
@@ -92,10 +94,12 @@
     });
   }
 
-  fetch('data/products.json')
-    .then((r) => r.json())
-    .then((data) => {
-      products = data;
+  Promise.all([
+    fetch('data/products.json').then((r) => r.json()),
+    window.TZStock ? window.TZStock.load() : Promise.resolve({}),
+  ])
+    .then(([data, stockMap]) => {
+      products = data.map((p) => ({ ...p, soldOut: stockMap[p.id] === 'sold out' }));
       render();
     })
     .catch((err) => {

@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
       throw new Error('Pincode must be 6 digits.');
     }
 
-    const { lines, total } = priceCart(items);
+    const { lines, total } = await priceCart(items);
 
     if (paymentMethod === 'Prepaid') {
       if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {

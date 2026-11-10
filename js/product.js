@@ -30,4 +30,24 @@
   document.getElementById('add-to-cart-btn')?.addEventListener('click', () => {
     if (window.TZCart) window.TZCart.add(product, qty);
   });
+
+  if (window.TZStock) {
+    window.TZStock.load().then((stockMap) => {
+      if (stockMap[product.id] !== 'sold out') return;
+      const btn = document.getElementById('add-to-cart-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Sold Out';
+      }
+      document.getElementById('qty-dec')?.setAttribute('disabled', 'true');
+      document.getElementById('qty-inc')?.setAttribute('disabled', 'true');
+      const priceEl = document.querySelector('.product-info__price');
+      if (priceEl && !document.querySelector('.product-info__soldout')) {
+        const badge = document.createElement('span');
+        badge.className = 'product-info__soldout';
+        badge.textContent = 'Sold Out';
+        priceEl.insertAdjacentElement('afterend', badge);
+      }
+    });
+  }
 })();

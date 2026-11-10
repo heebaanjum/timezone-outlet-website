@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   }
   try {
     const { items } = req.body || {};
-    const { total } = priceCart(items);
+    const { total } = await priceCart(items);
     const receipt = `tz_${Date.now()}`;
     const order = await createOrder(total, receipt);
     const { keyId } = creds();
