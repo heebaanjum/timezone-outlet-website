@@ -14,7 +14,9 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
-  // Ambient particle field for depth.
+  // Ambient particle field for depth. Fixed pixel size (sizeAttenuation
+  // off) so a particle that happens to land close to the camera can't
+  // balloon into a big stray "sparkle" — every dot stays the same tiny size.
   const particleCount = 220;
   const positions = new Float32Array(particleCount * 3);
   for (let i = 0; i < particleCount; i++) {
@@ -24,7 +26,13 @@
   }
   const particleGeo = new THREE.BufferGeometry();
   particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const particleMat = new THREE.PointsMaterial({ color: 0xe7e7ea, size: 0.03, transparent: true, opacity: 0.5 });
+  const particleMat = new THREE.PointsMaterial({
+    color: 0xe7e7ea,
+    size: 1.6,
+    sizeAttenuation: false,
+    transparent: true,
+    opacity: 0.4,
+  });
   const particles = new THREE.Points(particleGeo, particleMat);
   scene.add(particles);
 
@@ -36,7 +44,7 @@
     'videos/watch-showcase-4.mp4',
   ];
   const PANEL_HEIGHT = 4.2;
-  const PANEL_BASE = { x: 2.0, y: 0, z: -1 };
+  const PANEL_BASE = { x: 0, y: -0.35, z: -1 };
 
   const videoEl = document.getElementById('hero-reel');
   const reelGroup = new THREE.Group();
@@ -57,7 +65,11 @@
   `;
   // Keys out the video's own dark backdrop: pixels darker than
   // "threshold" become transparent, with a soft feather so the cutout
-  // edge isn't jagged — leaves just the watch itself.
+  // edge isn't jagged — leaves just the watch itself. A radial vignette
+  // on top also clears the frame's outer border regardless of brightness,
+  // since some clips have a bright lens-flare/glint near a corner of their
+  // background that the luma key alone wouldn't catch (only dark pixels
+  // get keyed; a bright background highlight would otherwise survive).
   const fragmentShader = `
     uniform sampler2D map;
     uniform float threshold;
@@ -67,6 +79,12 @@
       vec4 tex = texture2D(map, vUv);
       float luma = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
       float alpha = smoothstep(threshold, threshold + feather, luma);
+
+      vec2 edgeDist = abs(vUv - 0.5) * 2.0;
+      float edge = max(edgeDist.x, edgeDist.y);
+      float vignette = 1.0 - smoothstep(0.58, 0.88, edge);
+      alpha *= vignette;
+
       if (alpha < 0.01) discard;
       gl_FragColor = vec4(tex.rgb, alpha);
     }
