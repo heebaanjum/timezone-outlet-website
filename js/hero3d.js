@@ -38,10 +38,10 @@
 
   // ---- The reel: one static, keyed-out watch. No panel, no bezel. ----
   const PLAYLIST = [
-    'videos/watch-showcase.mp4',
     'videos/watch-showcase-2.mp4',
     'videos/watch-showcase-3.mp4',
     'videos/watch-showcase-4.mp4',
+    'videos/watch-showcase.mp4',
   ];
   const PANEL_HEIGHT = 4.2;
   const PANEL_BASE = { x: 0, y: -0.35, z: -1 };
