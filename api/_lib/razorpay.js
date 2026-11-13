@@ -1,10 +1,12 @@
 const crypto = require('crypto');
+const { ConfigError } = require('./errors');
+const { safeEqual } = require('./security');
 
 function creds() {
   const keyId = process.env.RAZORPAY_KEY_ID;
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
   if (!keyId || !keySecret) {
-    throw new Error('Razorpay is not configured (missing RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET).');
+    throw new ConfigError('Razorpay is not configured (missing RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET).');
   }
   return { keyId, keySecret };
 }
@@ -22,6 +24,7 @@ async function createOrder(amountInRupees, receipt) {
       amount: Math.round(amountInRupees * 100),
       currency: 'INR',
       receipt,
+      notes: { order_number: receipt },
     }),
   });
   if (!res.ok) {
@@ -31,13 +34,21 @@ async function createOrder(amountInRupees, receipt) {
   return res.json();
 }
 
+// Checkout callback signature: HMAC of "order_id|payment_id" with the key secret.
 function verifySignature({ orderId, paymentId, signature }) {
   const { keySecret } = creds();
-  const expected = crypto
-    .createHmac('sha256', keySecret)
-    .update(`${orderId}|${paymentId}`)
-    .digest('hex');
-  return expected === signature;
+  const expected = crypto.createHmac('sha256', keySecret).update(`${orderId}|${paymentId}`).digest('hex');
+  return safeEqual(expected, signature);
 }
 
-module.exports = { createOrder, verifySignature, creds };
+// Webhook signature: HMAC of the exact raw request body with the webhook secret.
+function verifyWebhookSignature(rawBody, signature) {
+  const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
+  if (!secret) {
+    throw new ConfigError('The Razorpay webhook is not configured (missing RAZORPAY_WEBHOOK_SECRET).');
+  }
+  const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+  return safeEqual(expected, signature);
+}
+
+module.exports = { createOrder, verifySignature, verifyWebhookSignature, creds };

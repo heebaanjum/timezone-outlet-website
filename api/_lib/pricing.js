@@ -4,6 +4,7 @@
 // checks live stock status from the inventory sheet, so a sold-out item
 // can't be ordered even by calling this API directly, bypassing the UI.
 const products = require('../../data/products.json');
+const { UserError } = require('./errors');
 
 const byId = new Map(products.map((p) => [p.id, p]));
 
@@ -73,14 +74,14 @@ async function getStockMap() {
 
 async function priceCart(items) {
   if (!Array.isArray(items) || !items.length) {
-    throw new Error('Cart is empty.');
+    throw new UserError('Your cart is empty.');
   }
   const stockMap = await getStockMap();
   const lines = items.map((item) => {
+    if (!item || !byId.has(item.id)) throw new UserError('An item in your cart is no longer available. Please refresh and try again.');
     const product = byId.get(item.id);
-    if (!product) throw new Error(`Unknown product: ${item.id}`);
     if (stockMap[item.id] === 'sold out') {
-      throw new Error(`${product.name} just sold out — please remove it from your cart.`);
+      throw new UserError(`${product.name} just sold out — please remove it from your cart.`);
     }
     const qty = Math.max(1, Math.min(10, Number(item.qty) || 1));
     return { product, qty, lineTotal: product.price * qty };

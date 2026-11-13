@@ -693,3 +693,55 @@ body.cart-open { overflow: hidden; }
 .payment-option__label { font-size: 15px; font-weight: 600; color: var(--ink); }
 .payment-option__hint { font-size: 13px; color: var(--ink-dim); margin-top: 2px; }
 .checkout-form button[disabled] { opacity: 0.6; cursor: not-allowed; }
+
+.checkout-form select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line-light);
+  background: var(--card-light);
+  color: var(--ink);
+}
+.checkout-form select:focus { outline: 2px solid var(--gold-ink); outline-offset: 1px; }
+.checkout-form input.is-invalid, .checkout-form select.is-invalid { border-color: #b3402a; }
+.checkout-form .optional { color: var(--ink-dim); font-weight: 400; }
+.checkout-form .field-error { color: #b3402a; font-size: 13px; margin: 6px 0 0; }
+.checkout-form .field-hint { color: #3f7a4a; font-size: 13px; margin: 6px 0 0; }
+
+.checkout-form .input-prefix { display: flex; align-items: stretch; }
+.checkout-form .input-prefix > span {
+  display: flex; align-items: center;
+  padding: 0 12px;
+  font-size: 15px; color: var(--ink-dim);
+  border: 1px solid var(--line-light); border-right: 0;
+  border-radius: 10px 0 0 10px;
+  background: rgba(0,0,0,0.03);
+}
+.checkout-form .input-prefix > input { border-radius: 0 10px 10px 0; }
+
+.checkout-form .combo { position: relative; }
+.checkout-form .combo__list {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px);
+  margin: 0; padding: 6px; list-style: none;
+  max-height: 280px; overflow-y: auto;
+  background: var(--card-light);
+  border: 1px solid var(--line-light); border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(20,20,22,0.12);
+}
+.checkout-form .combo__option { padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.checkout-form .combo__option:hover, .checkout-form .combo__option.is-active { background: rgba(0,0,0,0.05); }
+.checkout-form .combo__main { display: block; font-size: 14px; color: var(--ink); }
+.checkout-form .combo__secondary { display: block; font-size: 12px; color: var(--ink-dim); margin-top: 1px; }
+.checkout-form .combo__footer { padding: 6px 10px 2px; font-size: 11px; color: var(--ink-dim); text-align: right; }
+
+.checkout-form label.checkout-consent {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--ink); cursor: pointer; margin: 0;
+}
+.checkout-form label.checkout-consent input { width: auto; margin-top: 3px; flex: none; }
+
+.checkout-done h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: var(--ink); margin: 0 0 12px; }
+.checkout-done p { max-width: 520px; margin: 0 auto 18px; line-height: 1.6; }
+.checkout-done__id { font-size: 17px; color: var(--ink); }
