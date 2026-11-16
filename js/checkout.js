@@ -470,15 +470,20 @@
 
   async function placeOrder() {
     if (busy) return;
+    busy = true; // claimed before the first await, so a double click can't start two orders
     showError('');
     if (pinPending) await pinPending;
     if (!pinInfo && !pinLookupFailed && /^[1-9]\d{5}$/.test(form.pincode.value.trim())) await lookupPin();
 
     const customer = readCustomer();
-    if (showFieldErrors(validate(customer))) return;
+    if (showFieldErrors(validate(customer))) {
+      busy = false;
+      return;
+    }
 
     const cart = window.TZCart ? window.TZCart.get() : [];
     if (!cart.length) {
+      busy = false;
       render();
       return;
     }

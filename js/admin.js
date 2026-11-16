@@ -107,7 +107,9 @@
     const cell = (channel, event) => {
       const n = byKey[channel + ':' + event];
       if (!n) return '<span class="adm-muted">—</span>';
-      const canResend = n.status === 'FAILED' || n.status === 'SKIPPED';
+      // Nothing to re-send on WhatsApp if the customer never opted in.
+      const blocked = channel === 'whatsapp' && !order.whatsapp_opt_in;
+      const canResend = !blocked && (n.status === 'FAILED' || n.status === 'SKIPPED');
       return `${badge(n.status)}${n.error ? `<span class="adm-note" title="${esc(n.error)}">${esc(n.error)}</span>` : ''}${
         canResend ? `<button class="adm-link" data-act="resend" data-id="${esc(n.id)}">Send again</button>` : ''
       }`;

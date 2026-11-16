@@ -33,7 +33,7 @@ a { color: inherit; }
 .adm-btn:disabled { opacity: 0.5; cursor: wait; }
 .adm-btn--small { padding: 6px 12px; font-size: 12px; background: transparent; color: var(--ink); }
 .adm-btn--quiet { background: transparent; border-color: #55555a; color: #f3f1ec; padding: 6px 14px; font-size: 12px; }
-.adm-link { font: inherit; background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; }
+.adm-link { font: inherit; background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; text-align: left; }
 
 .adm-login {
   max-width: 360px; margin: 60px auto; padding: 28px;
