@@ -1,4 +1,4 @@
-// GSAP scroll reveals + 3D tilt-on-hover for product cards + nav/footer bits.
+// GSAP heading reveals + nav/footer bits.
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Mobile nav: burger toggles the links dropdown; close on link click or
@@ -64,41 +64,3 @@ if (window.gsap && window.ScrollTrigger) {
     );
   });
 }
-
-function revealCards() {
-  const cards = document.querySelectorAll('.card.reveal');
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.fromTo(
-      cards,
-      { opacity: 0, y: 30 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        stagger: 0.06,
-        ease: 'power2.out',
-        overwrite: true,
-      }
-    );
-  } else {
-    cards.forEach((c) => c.classList.add('is-visible'));
-  }
-  attachTilt(cards);
-}
-
-function attachTilt(cards) {
-  const MAX_TILT = 10;
-  cards.forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `rotateX(${(-py * MAX_TILT).toFixed(2)}deg) rotateY(${(px * MAX_TILT).toFixed(2)}deg) translateZ(10px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
-    });
-  });
-}
-
-window.addEventListener('catalogue:rendered', revealCards);

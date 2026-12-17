@@ -24,16 +24,22 @@
     return `<span class="card__price">${price}</span>`;
   }
 
+  // Cards use a 600px copy of each photo (images/products/thumb/); the
+  // watch page still shows the full-size original.
+  function thumbFor(path) {
+    return String(path || '').replace('images/products/', 'images/products/thumb/');
+  }
+
   function cardHTML(item) {
     const href = `watch/${item.id}.html`;
     const soldOut = !!item.soldOut;
     return `
-      <article class="card reveal${soldOut ? ' is-soldout' : ''}" data-brand="${item.brandSlug}" data-gender="${item.gender || ''}">
+      <article class="card${soldOut ? ' is-soldout' : ''}" data-brand="${item.brandSlug}" data-gender="${item.gender || ''}">
         <a class="card__link" href="${href}">
           <div class="card__media">
             <span class="card__badge">${item.brand}</span>
             ${soldOut ? '<span class="card__soldout">Sold Out</span>' : ''}
-            <img src="${item.image}" alt="${item.name}" loading="lazy" />
+            <img src="${thumbFor(item.image)}" alt="${item.name}" width="600" height="600" loading="lazy" decoding="async" />
           </div>
           <div class="card__body">
             <div class="card__brand">${item.brand}</div>
@@ -60,7 +66,6 @@
       return;
     }
     grid.innerHTML = visible.map(cardHTML).join('');
-    window.dispatchEvent(new CustomEvent('catalogue:rendered'));
   }
 
   grid.addEventListener('click', (e) => {
@@ -94,13 +99,20 @@
     });
   }
 
-  Promise.all([
-    fetch('data/products.json').then((r) => r.json()),
-    window.TZStock ? window.TZStock.load() : Promise.resolve({}),
-  ])
-    .then(([data, stockMap]) => {
-      products = data.map((p) => ({ ...p, soldOut: stockMap[p.id] === 'sold out' }));
+  // Show the catalogue straight away; mark sold-out watches once the stock
+  // sheet answers (it can take a second or two).
+  const stockReady = window.TZStock ? window.TZStock.load() : Promise.resolve({});
+
+  fetch('data/products.json')
+    .then((r) => r.json())
+    .then((data) => {
+      products = data;
       render();
+      return stockReady.then((stockMap) => {
+        if (!Object.values(stockMap).includes('sold out')) return;
+        products = products.map((p) => ({ ...p, soldOut: stockMap[p.id] === 'sold out' }));
+        render();
+      });
     })
     .catch((err) => {
       console.error('Could not load catalogue:', err);
